@@ -1,0 +1,5 @@
+LIBS:
+aiogram
+asyncio
+aiohttp
+aiosqlite
