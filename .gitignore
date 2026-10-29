@@ -1,0 +1,23 @@
+# --- База данных SQLite ---
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Секреты и локальные настройки ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+.venv/
+env/
+ENV/
+
+# --- Прочее ---
+.DS_Store
+*.log

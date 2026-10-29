@@ -1,9 +1,13 @@
+import os
 import asyncio
+from threading import Thread
+from flask import Flask
+
 from aiogram import Bot, Dispatcher
 from handlers.__init__ import routers
 from DataBase.db import DataBase
 
-BOT_TOKEN = "8415542546:AAFMyYDwfLwOIaRd4HCpAdrm1NlMBtcs6X4"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 dp = Dispatcher()
 db = DataBase()
@@ -19,5 +23,16 @@ async def main():
     print("START")
     await dp.start_polling(bot)
 
+app = Flask(__name__)
+
+@app.route("/")
+@app.route("/health")
+def health():
+    return "ok", 200
+
 if __name__ == "__main__":
-    asyncio.run(main()) 
+    bot_thread = Thread(target=lambda: asyncio.run(main()))
+    bot_thread.start()
+
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
