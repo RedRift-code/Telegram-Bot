@@ -21,7 +21,7 @@ async def main():
     bot = Bot(token = BOT_TOKEN)
 
     print("START")
-    await dp.start_polling(bot)
+    await dp.start_polling(bot, handle_singlas = False)
 
 app = Flask(__name__)
 
